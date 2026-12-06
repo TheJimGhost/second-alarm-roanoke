@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import { AMENITIES, BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-warm" id="hangout">
+  <div class="container">
+    <div class="hangout-grid">
+      <div class="hangout-media-stack reveal">
+        <div class="hangout-photo-main">
+          <Image
+            src={SHOP_IMAGES.poolTables}
+            alt="Classic pool table under warm brass lighting inside Second Alarm"
+            widths={[480, 820]}
+            sizes="(max-width: 1080px) 100vw, 48vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+        </div>
+        <div class="hangout-photo-sub">
+          <Image
+            src={SHOP_IMAGES.karaokeNight}
+            alt="Vintage karaoke microphone in warm brass and crimson spotlight"
+            widths={[320, 540]}
+            sizes="(max-width: 1080px) 50vw, 24vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+          />
+        </div>
+        <div class="hangout-photo-sub">
+          <Image
+            src={SHOP_IMAGES.patioHangout}
+            alt="Outdoor patio seating under warm Edison string lights at twilight"
+            widths={[320, 540]}
+            sizes="(max-width: 1080px) 50vw, 24vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="hangout-copy reveal">
+        <span class="eyebrow">Pool · Karaoke · Patio</span>
+        <h2 class="section-title">Built for Game Days, Chalked Cues &amp; Late-Night Songs</h2>
+        <p class="hangout-lead">
+          Unlike loud downtown spots where you wait twenty minutes for a drink, Second Alarm keeps the room clean, bright, and neighborly. Drop by with coworkers for an afternoon lunch, bring your crew for pool and live sports, or grab the mic on karaoke night.
+        </p>
+
+        <div class="amenities-grid">
+          {
+            AMENITIES.map((item) => (
+              <div class="amenity-card">
+                <strong>{item.title}</strong>
+                <span>{item.detail}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="hangout-cta-row">
+          <button
+            type="button"
+            class="btn btn-crimson js-open-visit-modal"
+            data-occasion="Karaoke Night Table"
+          >
+            Check Tonight’s Schedule
+          </button>
+          <a href={BUSINESS.phoneHref} class="btn btn-outline-dark">
+            Call {BUSINESS.phoneDisplay}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

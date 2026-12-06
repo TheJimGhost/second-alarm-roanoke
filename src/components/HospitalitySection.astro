@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { HOSPITALITY_PILLARS } from "../data/business";
+---
+
+<section class="section section-cream" id="hospitality">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Second Alarm Standard</span>
+      <h2 class="section-title">No Pretense. Just Good People &amp; Good Times.</h2>
+      <p class="section-intro">
+        Second Alarm has earned its place along Williamson Road the old-fashioned way—clean tables, fair prices, hearty comfort food, and bartenders who remember your name and pour it right.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      {
+        HOSPITALITY_PILLARS.map((pillar) => (
+          <article class="pillar-card reveal">
+            <figure class="pillar-media">
+              <Image
+                src={pillar.image}
+                alt={pillar.alt}
+                widths={[360, 560]}
+                sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 25vw"
+                format="webp"
+                quality={82}
+                loading="lazy"
+              />
+            </figure>
+            <div class="pillar-body">
+              <span class="pillar-eyebrow">{pillar.eyebrow}</span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

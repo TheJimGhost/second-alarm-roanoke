@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+import FirehouseShield from "./FirehouseShield.astro";
+---
+
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <Image
+      src={SHOP_IMAGES.heroBar}
+      alt=""
+      widths={[768, 1280, 1600]}
+      sizes="100vw"
+      format="webp"
+      quality={84}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim"></div>
+    <div class="hero-steel-overlay"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-kicker-row">
+        <span class="status-pill js-open-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status-text">Open Daily · 12:00 PM – 12:00 AM</span>
+        </span>
+        <span class="hero-location-tag">{BUSINESS.street} · {BUSINESS.city}, {BUSINESS.state}</span>
+      </div>
+
+      <p class="hero-station-badge">Roanoke’s Neighborhood Firehouse Pub</p>
+
+      <h1 class="hero-title">
+        Cold Drinks. Hot Wings.<br />
+        <span>Real Roanoke Welcome.</span>
+      </h1>
+
+      <p class="hero-lead">
+        Pull up a stool at Second Alarm on Williamson Road. Whether you’re stopping in for crispy wings and homestyle comfort food, chalking up a cue at the pool tables, or singing your heart out on karaoke night, you’re always treated like a neighbor here.
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-crimson btn-lg js-open-visit-modal">Plan a Group Hangout</button>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>{BUSINESS.phoneDisplay}</span>
+        </a>
+        <a href="#menu" class="btn btn-ghost-light btn-lg">Food &amp; Drinks</a>
+      </div>
+    </div>
+
+    <aside class="hero-proof-card" aria-label="Second Alarm Stationhouse Dispatch">
+      <div class="proof-crest-head">
+        <FirehouseShield size={50} />
+        <div>
+          <p class="proof-crest-title">{BUSINESS.name}</p>
+          <p class="proof-crest-sub">Stationhouse Dispatch · Roanoke</p>
+        </div>
+      </div>
+
+      <div class="proof-rating">
+        <div class="proof-stars" aria-label="Rated 4.4 out of 5 stars locally">
+          <span aria-hidden="true">★★★★☆</span>
+        </div>
+        <div class="proof-score-row">
+          <strong>{BUSINESS.rating}</strong>
+          <span>Local Roanoke Favorite</span>
+        </div>
+      </div>
+
+      <ul class="proof-list">
+        <li>
+          <span class="proof-key">Hours</span>
+          <span class="proof-val">Daily · 12:00 PM – 12:00 AM</span>
+        </li>
+        <li>
+          <span class="proof-key">Kitchen</span>
+          <span class="proof-val">Wings, Grilled Cheese &amp; Comfort Fare</span>
+        </li>
+        <li>
+          <span class="proof-key">Action</span>
+          <span class="proof-val">Pool Tables · Karaoke · Live TVs</span>
+        </li>
+        <li>
+          <span class="proof-key">Tip</span>
+          <span class="proof-val">Cash-Friendly Local Pub · Free Lot</span>
+        </li>
+      </ul>
+
+      <a href={BUSINESS.directionsUrl} target="_blank" rel="noopener noreferrer" class="proof-directions-link">
+        <span>Directions to {BUSINESS.street}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+    </aside>
+  </div>
+
+  <div class="hero-marquee-strip" aria-hidden="true">
+    <div class="container hero-strip-inner">
+      <span>4608 WILLIAMSON RD</span>
+      <span class="strip-sep">★</span>
+      <span>ICE-COLD DRAFTS &amp; COCKTAILS</span>
+      <span class="strip-sep">★</span>
+      <span>CRISPY WINGS &amp; PUB KITCHEN</span>
+      <span class="strip-sep">★</span>
+      <span>POOL TABLES &amp; KARAOKE NIGHTS</span>
+      <span class="strip-sep">★</span>
+      <span>OPEN DAILY NOON – MIDNIGHT</span>
+    </div>
+  </div>
+</section>

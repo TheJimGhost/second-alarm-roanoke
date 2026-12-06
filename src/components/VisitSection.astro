@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, HOURS_ROWS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-steel" id="visit">
+  <div class="container">
+    <div class="visit-grid">
+      <div class="visit-info reveal">
+        <span class="eyebrow eyebrow-brass">Location &amp; Live Hours</span>
+        <h2 class="section-title section-title-light">Find Us on Williamson Road</h2>
+
+        <div class="visit-details">
+          <div class="visit-block">
+            <h3>Address</h3>
+            <p class="visit-address">
+              {BUSINESS.name}<br />
+              {BUSINESS.street}<br />
+              {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+            </p>
+            <p class="visit-sub-note">
+              Easy on-site pull-in parking along Williamson Rd · Outdoor patio seating available
+            </p>
+          </div>
+
+          <div class="visit-block">
+            <h3>Phone &amp; House Note</h3>
+            <p class="visit-phone"><a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a></p>
+            <p class="visit-sub-note">
+              Cash-friendly neighborhood pub — bringing cash is recommended for smooth service and pool tables.
+            </p>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-card-head">
+            <h3>Hours of Operation (Eastern)</h3>
+            <span class="status-pill status-pill-sm js-open-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="js-status-text">Open Daily · Noon – Midnight</span>
+            </span>
+          </div>
+          <dl class="hours-list" id="hours-list">
+            {
+              HOURS_ROWS.map((row) => (
+                <div class="hours-row" data-day={row.dayIndex}>
+                  <dt>{row.label}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="visit-cta-row">
+          <button type="button" class="btn btn-crimson js-open-visit-modal">Plan a Group Visit</button>
+          <a href={BUSINESS.directionsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            Get Directions
+          </a>
+        </div>
+      </div>
+
+      <div class="visit-map-col reveal">
+        <div class="map-frame">
+          <iframe
+            title={`Second Alarm location map at ${BUSINESS.fullAddress}`}
+            src={BUSINESS.osmEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+
+        <div class="map-footer-card">
+          <Image
+            src={SHOP_IMAGES.patioHangout}
+            alt="Second Alarm neighborhood pub evening hangout atmosphere"
+            widths={[144, 260]}
+            sizes="72px"
+            format="webp"
+            quality={82}
+            class="map-thumb"
+            loading="lazy"
+          />
+          <div>
+            <strong>Right on Williamson Road in Roanoke</strong>
+            <p>
+              Minutes from Hollins and downtown Roanoke with convenient parking right out front at 4608 Williamson Rd.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

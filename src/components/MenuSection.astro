@@ -1,0 +1,62 @@
+---
+import { BUSINESS, MENU_ITEMS } from "../data/business";
+---
+
+<section class="section section-steel" id="menu">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-brass">Pub Kitchen &amp; Bar</span>
+        <h2 class="section-title section-title-light">Pub Food, Cold Drinks &amp; Nightly Fun</h2>
+        <p class="section-intro section-intro-light">
+          Honest neighborhood favorites served hot from the kitchen alongside ice-cold beer and classic pours. Stop in for lunch, dinner, or late-night pool.
+        </p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Menu Category Filter">
+        <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-menu-filter="all">All</button>
+        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-menu-filter="food">Pub Kitchen</button>
+        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-menu-filter="drinks">Cold Drinks</button>
+        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-menu-filter="nightlife">Pool &amp; Karaoke</button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      {
+        MENU_ITEMS.map((item) => (
+          <article class="menu-card reveal" data-category={item.category}>
+            <div class="menu-card-top">
+              <span class="menu-tag">{item.tag}</span>
+              <span class="menu-subtitle">{item.subtitle}</span>
+            </div>
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+            <div class="menu-card-foot">
+              <span class="menu-note">{item.note}</span>
+              <button
+                type="button"
+                class="menu-action-link js-open-visit-modal"
+                data-occasion={item.optionValue}
+              >
+                Ask / Plan Visit →
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="pub-banner reveal">
+      <div>
+        <strong>Open 7 Days a Week · Noon to Midnight on Williamson Road</strong>
+        <p>
+          Cash-friendly local spot with everyday neighborhood pricing. Call ahead for daily kitchen specials or tonight’s karaoke start time.
+        </p>
+      </div>
+      <div class="pub-banner-actions">
+        <a href={BUSINESS.phoneHref} class="btn btn-brass">Call {BUSINESS.phoneDisplay}</a>
+        <button type="button" class="btn btn-outline-light js-open-visit-modal">Plan a Group Night</button>
+      </div>
+    </div>
+  </div>
+</section>

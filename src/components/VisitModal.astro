@@ -1,0 +1,94 @@
+---
+import { BUSINESS, MENU_ITEMS } from "../data/business";
+---
+
+<div class="modal" id="visit-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="visit-modal-title">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close visit planner">&times;</button>
+
+    <div id="visit-form-view">
+      <span class="eyebrow eyebrow-brass">Second Alarm · 4608 Williamson Rd</span>
+      <h2 class="modal-title" id="visit-modal-title">Plan Your Visit</h2>
+      <p class="modal-sub">
+        Bringing a group for the game, checking karaoke times, or asking about today’s kitchen specials? Prepare a quick message or call the bar directly at {BUSINESS.phoneDisplay}.
+      </p>
+
+      <form class="booking-form" id="visit-form" novalidate>
+        <div class="form-row">
+          <label for="vs-occasion">What Brings You In?</label>
+          <select id="vs-occasion" name="occasion" required>
+            {
+              MENU_ITEMS.map((item) => (
+                <option value={item.optionValue}>{item.optionValue}</option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="vs-party">Group Size</label>
+            <select id="vs-party" name="partySize">
+              <option value="1–2 Guests">1–2 Guests</option>
+              <option value="3–5 Friends">3–5 Friends</option>
+              <option value="6–10 Group">6–10 Group</option>
+              <option value="10+ Watch Party / Crew">10+ Watch Party / Crew</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="vs-day">Preferred Day</label>
+            <select id="vs-day" name="day">
+              <option value="Today">Today</option>
+              <option value="Tomorrow">Tomorrow</option>
+              <option value="Friday Night">Friday Night</option>
+              <option value="Saturday Night">Saturday Night</option>
+              <option value="Sunday Game Day">Sunday Game Day</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="vs-time">Time Window</label>
+            <select id="vs-time" name="time">
+              <option value="Lunch / Afternoon (12 PM – 4 PM)">Lunch / Afternoon (12 PM – 4 PM)</option>
+              <option value="Happy Hour / Dinner (4 PM – 8 PM)">Happy Hour / Dinner (4 PM – 8 PM)</option>
+              <option value="Late Night / Karaoke (8 PM – 12 AM)">Late Night / Karaoke (8 PM – 12 AM)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="vs-name">Your Name</label>
+            <input type="text" id="vs-name" name="name" placeholder="e.g. Jordan" required />
+          </div>
+        </div>
+
+        <p class="form-error" id="visit-error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-crimson btn-full btn-lg">
+          Prepare Call / Text Check-In
+        </button>
+      </form>
+    </div>
+
+    <div id="visit-confirm-view" class="booking-confirm" hidden>
+      <div class="confirm-badge" aria-hidden="true">✓</div>
+      <h3 class="modal-title">Ready to Connect</h3>
+      <p class="modal-sub">
+        Give Second Alarm a quick ring for immediate kitchen specials or karaoke times, or send your pre-filled text check-in.
+      </p>
+      <div class="confirm-summary" id="confirm-summary"></div>
+      <div class="confirm-actions">
+        <a href={BUSINESS.phoneHref} class="btn btn-crimson btn-full btn-lg">
+          Call {BUSINESS.phoneDisplay} Now
+        </a>
+        <a href="#" id="sms-launch-btn" class="btn btn-brass btn-full">
+          Send Pre-Filled Text
+        </a>
+        <button type="button" class="btn btn-ghost-light btn-full" id="visit-reset-btn">
+          Edit Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

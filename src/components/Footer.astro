@@ -1,0 +1,38 @@
+---
+import { BUSINESS } from "../data/business";
+import FirehouseShield from "./FirehouseShield.astro";
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-seal brand-seal-lg" aria-hidden="true">
+        <FirehouseShield size={42} />
+      </span>
+      <div>
+        <p class="footer-title">{BUSINESS.name}</p>
+        <p class="footer-tagline">{BUSINESS.street}, {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}</p>
+      </div>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer Navigation">
+      <a href="#hospitality">Hospitality</a>
+      <a href="#menu">Food &amp; Drinks</a>
+      <a href="#hangout">Pool &amp; Karaoke</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Hours &amp; Map</a>
+    </nav>
+
+    <div class="footer-meta">
+      <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+      <span aria-hidden="true">·</span>
+      <span>© <span id="copyright-year">2026</span> {BUSINESS.name}</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-bar" aria-label="Quick Actions">
+  <a href={BUSINESS.phoneHref} class="sticky-action">Call</a>
+  <a href={BUSINESS.directionsUrl} target="_blank" rel="noopener noreferrer" class="sticky-action">Map</a>
+  <button type="button" class="sticky-action sticky-primary js-open-visit-modal">Plan a Visit</button>
+</div>

@@ -1,0 +1,47 @@
+---
+import { BUSINESS, COMMUNITY_HIGHLIGHTS } from "../data/business";
+---
+
+<section class="section section-cream" id="community">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow">Word on Williamson Road</span>
+        <h2 class="section-title">Why Roanoke Keeps Coming Back</h2>
+        <p class="section-intro">
+          Second Alarm has built a loyal following across Roanoke for warm hospitality, hearty pub comfort food, and a friendly room where everyone fits right in.
+        </p>
+      </div>
+
+      <div class="score-badge">
+        <div class="score-number">{BUSINESS.rating}</div>
+        <div>
+          <div class="score-stars" aria-label="4.4 out of 5 stars">★★★★☆</div>
+          <div class="score-meta">Roanoke Local Favorite</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        COMMUNITY_HIGHLIGHTS.map((item) => (
+          <article class="review-card reveal">
+            <div class="review-card-top">
+              <span class="review-stars" aria-hidden="true">★★★★★</span>
+              <span class="review-tag">{item.badge}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.quote}</p>
+            <div class="review-meta">{item.meta}</div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="reviews-cta-row reveal">
+      <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+        Read &amp; Leave Reviews on Google Maps →
+      </a>
+    </div>
+  </div>
+</section>
